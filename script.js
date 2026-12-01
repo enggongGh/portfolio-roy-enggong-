@@ -1,147 +1,48 @@
+/* ==========================
+   ROY ENGGONG PORTFOLIO
+   JAVASCRIPT
+========================== */
 
-/* =========================
-   1. MOBILE NAVIGATION
-========================= */
-
+// MENU TOGGLE
 const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
+const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", function () {
+if (menuToggle && navLinks) {
 
-  navMenu.classList.toggle("active");
+  menuToggle.addEventListener("click", function () {
 
-  const isOpen = navMenu.classList.contains("active");
+    navLinks.classList.toggle("active");
 
-  menuToggle.textContent = isOpen ? "✕" : "☰";
+    const isOpen = navLinks.classList.contains("active");
 
-  menuToggle.setAttribute(
-    "aria-expanded",
-    isOpen
-  );
+    menuToggle.textContent = isOpen ? "✕" : "☰";
 
-});
-
-/* Close menu after clicking navigation */
-
-const navLinks = navMenu.querySelectorAll("a");
-
-navLinks.forEach(function(link) {
-
-  link.addEventListener("click", function() {
-
-    navMenu.classList.remove("active");
-
-    menuToggle.textContent = "☰";
-
-    menuToggle.setAttribute(
-      "aria-expanded",
-      "false"
-    );
+    menuToggle.setAttribute("aria-expanded", isOpen);
 
   });
 
-});
+  // TUTUP MENU SETELAH LINK DIKLIK
+  const menuItems = navLinks.querySelectorAll("a");
 
-/* =========================
-   2. TYPING ANIMATION
-========================= */
+  menuItems.forEach(function (link) {
 
-const typingElement = document.getElementById("typing");
+    link.addEventListener("click", function () {
 
-const words = [
-  "Technology",
-  "Web Development",
-  "Computer Networking",
-  "Digital Creativity",
-  "3D Animation"
-];
+      navLinks.classList.remove("active");
 
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
+      menuToggle.textContent = "☰";
 
-function typeEffect() {
+      menuToggle.setAttribute("aria-expanded", "false");
 
-  const currentWord = words[wordIndex];
-
-  if (deleting) {
-    charIndex--;
-  } else {
-    charIndex++;
-  }
-
-  typingElement.textContent =
-    currentWord.substring(0, charIndex);
-
-  let speed = deleting ? 45 : 90;
-
-  if (!deleting && charIndex === currentWord.length) {
-
-    deleting = true;
-    speed = 1400;
-
-  } else if (deleting && charIndex === 0) {
-
-    deleting = false;
-
-    wordIndex++;
-
-    if (wordIndex >= words.length) {
-      wordIndex = 0;
-    }
-
-    speed = 400;
-
-  }
-
-  setTimeout(typeEffect, speed);
-
-}
-
-typeEffect();
-
-/* =========================
-   3. SCROLL REVEAL
-========================= */
-
-const revealElements =
-  document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-
-  const observer = new IntersectionObserver(
-    function(entries, observer) {
-
-      entries.forEach(function(entry) {
-
-        if (entry.isIntersecting) {
-
-          entry.target.classList.add("show");
-
-          observer.unobserve(entry.target);
-
-        }
-
-      });
-
-    },
-    {
-      threshold: 0.12
-    }
-  );
-
-  revealElements.forEach(function(element) {
-
-    observer.observe(element);
-
-  });
-
-} else {
-
-  revealElements.forEach(function(element) {
-
-    element.classList.add("show");
+    });
 
   });
 
 }
+
+// TAHUN OTOMATIS DI FOOTER
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+     }
